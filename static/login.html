@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Apotik - Login</title>
+    <link rel="stylesheet" href="login.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Header Logo -->
+        <div class="header-logo">
+            <div class="logo-icon">
+                <i data-lucide="pill"></i>
+            </div>
+            <h1 class="app-title">Sistem Apotik</h1>
+            <p class="app-subtitle">Sistem Manajemen Apotik Terpadu</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="login-card">
+            <div class="card-header">
+                <h2 class="card-title">Selamat Datang</h2>
+                <p class="card-description">Masuk untuk mengelola sistem apotik</p>
+            </div>
+
+            <div class="card-body">
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i data-lucide="user" class="label-icon"></i>
+                            Email
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-input"
+                            placeholder="admin@apotik.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i data-lucide="lock" class="label-icon"></i>
+                            Password
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-input"
+                            placeholder="••••••••"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="checkbox-input">
+                            <span class="checkbox-text">Ingat saya</span>
+                        </label>
+                        <a href="#" class="forgot-password">Lupa password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                        <span class="btn-text">Masuk</span>
+                        <span class="btn-loading" style="display: none;">
+                            <i data-lucide="activity" class="loading-icon"></i>
+                            Memproses...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="card-footer">
+                <div class="divider">
+                    <span class="divider-text">Atau masuk sebagai</span>
+                </div>
+
+                <div class="role-buttons">
+                    <button type="button" class="btn btn-outline btn-role" data-role="admin">
+                        <i data-lucide="user"></i>
+                        Admin
+                    </button>
+                    <button type="button" class="btn btn-outline btn-role" data-role="apoteker">
+                        <i data-lucide="pill"></i>
+                        Apoteker
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="login-footer">
+            <p>© 2025 Sistem Apotik. Dilindungi hak cipta.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Form handling
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnText = loginBtn.querySelector('.btn-text');
+        const btnLoading = loginBtn.querySelector('.btn-loading');
+
+        // Role buttons
+        const roleButtons = document.querySelectorAll('.btn-role');
+
+        // Handle role button clicks
+        roleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const role = button.dataset.role;
+                if (role === 'admin') {
+                    emailInput.value = 'admin@apotik.com';
+                    passwordInput.value = 'admin123';
+                } else if (role === 'apoteker') {
+                    emailInput.value = 'apoteker@apotik.com';
+                    passwordInput.value = 'apotek123';
+                }
+            });
+        });
+
+        // Handle form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Show loading state
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline-flex';
+            loginBtn.disabled = true;
+
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Replace with actual API call:
+                /*
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Login gagal');
+                }
+
+                // Handle successful login
+                console.log('Login successful:', data);
+                window.location.href = '/dashboard';
+                */
+
+                console.log('Login attempt:', { email, password });
+                alert('Login berhasil! (Demo mode)');
+
+            } catch (error) {
+                console.error('Login error:', error);
+                alert(error.message || 'Login gagal. Silakan coba lagi.');
+            } finally {
+                // Hide loading state
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                loginBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

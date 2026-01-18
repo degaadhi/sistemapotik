@@ -1,0 +1,618 @@
+/* ============================================
+   PENJUALAN - PREMIUM CSS
+   ============================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Base */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8fafc;
+}
+
+/* ============================================
+   Hero Banner - Green (Apoteker) / Blue (Admin)
+   ============================================ */
+
+.hero-banner {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 1.5rem;
+    padding: 2rem 2rem 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px -10px rgba(16, 185, 129, 0.3);
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.hero-stat-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.hero-stat-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.hero-stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+}
+
+.hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   Premium Search Bar
+   ============================================ */
+
+.premium-search-bar {
+    background: white;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.search-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+.premium-search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid #a7f3d0;
+    border-radius: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #f0fdf4;
+}
+
+.premium-search-input:focus {
+    outline: none;
+    border-color: #10b981;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+    transform: translateY(-1px);
+}
+
+.premium-search-input::placeholder {
+    color: #6ee7b7;
+    font-weight: 400;
+}
+
+.premium-btn {
+    padding: 1rem 2rem;
+    border-radius: 0.875rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: 0.02em;
+}
+
+.premium-btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+
+.premium-btn-primary:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+}
+
+.premium-btn-secondary {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    color: #166534;
+    border: 2px solid #a7f3d0;
+}
+
+.premium-btn-secondary:hover {
+    background: white;
+    border-color: #10b981;
+    color: #10b981;
+}
+
+/* ============================================
+   Status & Date Filters
+   ============================================ */
+
+.status-filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.status-filter {
+    padding: 0.625rem 1.25rem;
+    background: #f0fdf4;
+    color: #166534;
+    border: 2px solid #a7f3d0;
+    border-radius: 2rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.025em;
+}
+
+.status-filter:hover {
+    background: #dcfce7;
+    border-color: #6ee7b7;
+}
+
+.status-filter.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* ============================================
+   Masonry Grid - Sales
+   ============================================ */
+
+.sales-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    gap: 1.75rem;
+    margin-top: 2rem;
+}
+
+/* ============================================
+   Premium Sales Card
+   ============================================ */
+
+.premium-card {
+    background: white;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+    border: 1px solid #d1fae5;
+}
+
+.premium-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.2);
+    z-index: 10;
+}
+
+/* Card Header */
+.premium-card-header {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.premium-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.1) 50%, transparent 100%);
+}
+
+.invoice-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border-radius: 1.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    background: white;
+    color: #166534;
+    border-radius: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    border: 1px solid #a7f3d0;
+}
+
+/* Card Body */
+.premium-card-body {
+    padding: 1.5rem;
+}
+
+.customer-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-family: 'Inter', sans-serif;
+}
+
+.customer-contact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #64748b;
+    font-size: 0.8125rem;
+}
+
+.customer-contact svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: #10b981;
+}
+
+/* Premium Amount */
+.premium-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    margin-bottom: 1.25rem;
+}
+
+.premium-amount-currency {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+.premium-amount-value {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+/* Payment & Status Badges */
+.payment-status-badges {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.payment-badge,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+/* Payment Badges */
+.payment-badge.cash {
+    background: linear-gradient(135deg, #d1fae5 0%, #10b981 100%);
+    color: white;
+    border: 1px solid #10b981;
+}
+
+.payment-badge.debit {
+    background: linear-gradient(135deg, #dbeafe 0%, #3b82f6 100%);
+    color: white;
+    border: 1px solid #3b82f6;
+}
+
+.payment-badge.transfer {
+    background: linear-gradient(135deg, #e9d5ff 0%, #8b5cf6 100%);
+    color: white;
+    border: 1px solid #8b5cf6;
+}
+
+.payment-badge.ewallet {
+    background: linear-gradient(135deg, #fce7f3 0%, #ec4899 100%);
+    color: white;
+    border: 1px solid #ec4899;
+}
+
+.payment-badge.credit {
+    background: linear-gradient(135deg, #fef3c7 0%, #f59e0b 100%);
+    color: white;
+    border: 1px solid #f59e0b;
+}
+
+/* Status Badges */
+.status-badge.pending {
+    background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 100%);
+    color: #92400e;
+    border: 1px solid #fbbf24;
+}
+
+.status-badge.processing {
+    background: linear-gradient(135deg, #dbeafe 0%, #3b82f6 100%);
+    color: #1e40af;
+    border: 1px solid #3b82f6;
+}
+
+.status-badge.completed {
+    background: linear-gradient(135deg, #d1fae5 0%, #10b981 100%);
+    color: #166534;
+    border: 1px solid #10b981;
+}
+
+.status-badge.cancelled {
+    background: linear-gradient(135deg, #fee2e2 0%, #ef4444 100%);
+    color: #dc2626;
+    border: 1px solid #ef4444;
+}
+
+.status-badge.refunded {
+    background: linear-gradient(135deg, #f3f4f6 0%, #6b7280 100%);
+    color: white;
+    border: 1px solid #6b7280;
+}
+
+/* Premium Actions */
+.premium-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.premium-action-btn {
+    padding: 0.625rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    letter-spacing: 0.025em;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+}
+
+.premium-action-btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.premium-action-btn-primary:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    transform: translateY(-2px);
+}
+
+.premium-action-btn-secondary {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    color: #166534;
+    border: 1px solid #a7f3d0;
+}
+
+.premium-action-btn-secondary:hover {
+    background: white;
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.premium-action-btn-danger {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.premium-action-btn-danger:hover {
+    background: #fef2f2;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+}
+
+.premium-action-btn-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Empty State */
+.empty-state-premium {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 4rem 3rem;
+    text-align: center;
+    border: 2px dashed #d1fae5;
+}
+
+.empty-state-icon {
+    width: 6rem;
+    height: 6rem;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    border: 2px solid #d1fae5;
+}
+
+.empty-state-icon svg {
+    width: 3rem;
+    height: 3rem;
+    color: #10b981;
+}
+
+.empty-state-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.empty-state-description {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Floating Add Button */
+.floating-add-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.floating-add-btn:hover {
+    transform: scale(1.1) translateY(-4px);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sales-grid {
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1.5rem;
+    }
+
+    .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .premium-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .sales-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .hero-banner {
+        padding: 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .premium-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .premium-amount-value {
+        font-size: 1.75rem;
+    }
+}

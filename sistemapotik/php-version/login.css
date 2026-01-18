@@ -1,0 +1,480 @@
+/* ============================================
+   CSS Reset & Base Styles
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1f2937;
+}
+
+/* ============================================
+   Login Container
+   ============================================ */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #e0f2fe 100%);
+    position: relative;
+}
+
+/* ============================================
+   Header Logo
+   ============================================ */
+
+.header-logo {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+}
+
+.logo-icon svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: white;
+}
+
+.app-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.app-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+/* ============================================
+   Login Card
+   ============================================ */
+
+.login-card {
+    width: 100%;
+    max-width: 28rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #dbeafe;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.card-description {
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid #dbeafe;
+}
+
+/* ============================================
+   Form Elements
+   ============================================ */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.label-icon {
+    width: 1rem;
+    height: 1rem;
+    color: #0ea5e9;
+}
+
+.form-input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: #1f2937;
+    background-color: transparent;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: #9ca3af;
+}
+
+.form-input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.form-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   Form Actions
+   ============================================ */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-input {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #d1d5db;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+}
+
+.checkbox-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.checkbox-text {
+    color: #4b5563;
+}
+
+.forgot-password {
+    color: #0ea5e9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+    color: #0284c7;
+    text-decoration: underline;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    border-radius: 0.375rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    outline: none;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-full {
+    width: 100%;
+    height: 2.75rem;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(90deg, #0ea5e9 0%, #2563eb 100%);
+    color: white;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(90deg, #0284c7 0%, #1d4ed8 100%);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    color: #374151;
+    border: 1px solid #bfdbfe;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: #f0f9ff;
+    border-color: #0ea5e9;
+}
+
+.btn-outline:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+
+/* Role Button */
+.btn-role {
+    flex: 1;
+    padding: 0.625rem 1rem;
+}
+
+.btn-role svg {
+    width: 1rem;
+    height: 1rem;
+    color: #0ea5e9;
+}
+
+/* Loading State */
+.btn-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.loading-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Divider
+   ============================================ */
+
+.divider {
+    position: relative;
+    width: 100%;
+    text-align: center;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+}
+
+.divider::after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    background: #bfdbfe;
+}
+
+.divider-text {
+    position: relative;
+    display: inline-block;
+    background: white;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   Role Buttons Container
+   ============================================ */
+
+.role-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.login-footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.login-footer p {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 640px) {
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .login-card {
+        max-width: 100%;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding: 1.25rem;
+    }
+
+    .role-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 0.75rem;
+    }
+
+    .header-logo {
+        margin-bottom: 1.5rem;
+    }
+
+    .logo-icon {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .logo-icon svg {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .app-title {
+        font-size: 1.25rem;
+    }
+
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding: 1rem;
+    }
+
+    .form-input,
+    .btn {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .login-container {
+        background: white;
+    }
+
+    .btn {
+        display: none;
+    }
+}
